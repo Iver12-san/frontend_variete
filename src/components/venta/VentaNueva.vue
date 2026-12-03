@@ -10,12 +10,14 @@ import ClienteSave from '../cliente/ClienteSave.vue'
 interface ItemCarrito {
   producto: Producto
   cantidad: number
+  nombrePromocion?: string
 }
+
 
 const productos = ref<Producto[]>([])
 const categorias = ref<Categoria[]>([])
 const clientes = ref<Cliente[]>([])
-const promocionesActivas = ref<{ idProducto: number; precioDescuento: number }[]>([])
+const promocionesActivas = ref<{ idProducto: number; precioDescuento: number; nombrePromocion?: string }[]>([])
 
 const busqueda = ref<string>('')
 const categoriaSeleccionada = ref<number | null>(null)
@@ -311,7 +313,7 @@ watch(
               <br v-if="promoDeProducto(item.producto)" />
               <small v-if="promoDeProducto(item.producto)" class="text-success">
                 {{ promoDeProducto(item.producto)?.nombrePromocion }} - Bs
-                {{ promoDeProducto(item.producto)?.precioDescuento.toFixed(2)  }}
+                {{ promoDeProducto(item.producto)?.precioDescuento?.toFixed(2) }}
               </small>
             </span>
             <Button
